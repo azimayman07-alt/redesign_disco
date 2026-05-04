@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter for Arisha</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Georgia', serif;
+    overflow:hidden;
+    height:100vh;
+    background: linear-gradient(-45deg,#ffd6e7,#ffc0cb,#ff9eb5,#ffe6f0);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* background animation */
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* container */
+.container{
+    position:relative;
+    z-index:10;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(18px);
+    padding:40px;
+    border-radius:28px;
+    width:90%;
+    max-width:650px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(255,105,180,0.4);
+    animation: fadeIn 1.5s ease;
+}
+
+/* fade in */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(25px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* glowing title */
+h1{
+    color:white;
+    font-size:40px;
+    margin-bottom:20px;
+    text-shadow:0 0 15px rgba(255,255,255,0.5);
+    animation: glow 2.5s ease-in-out infinite;
+}
+
+@keyframes glow{
+    0%,100%{text-shadow:0 0 10px #ff6fa0;}
+    50%{text-shadow:0 0 25px #ffffff;}
+}
+
+p{
+    color:white;
+    font-size:20px;
+    line-height:1.8;
+}
+
+/* input */
+input{
+    padding:14px;
+    width:220px;
+    border:none;
+    border-radius:12px;
+    margin-top:15px;
+    text-align:center;
+    font-size:16px;
+    outline:none;
+}
+
+/* button */
+button{
+    margin-top:15px;
+    padding:14px 26px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#ff4f88,#ff78a8);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(255,0,100,0.3);
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* letter box */
+#letter{
+    display:none;
+    animation: revealLetter 1.5s ease;
+}
+
+@keyframes revealLetter{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* hearts */
+.heart{
+    position:absolute;
+    bottom:-60px;
+    animation: floatUp linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-120vh) rotate(360deg); opacity:0;}
+}
+
+/* flowers */
+.flower{
+    position:absolute;
+    top:-60px;
+    animation: fallDown linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fallDown{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(120vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+<div id="flowers"></div>
+
+<div class="container" id="passwordBox">
+    <h1>💌 Letter for Arisha</h1>
+    <p>Enter password to unlock</p>
+
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<div class="container" id="letter">
+    <h1>Dear Arisha ❤️</h1>
+
+    <p>
+        Kese ho Arisha, hope your doing good! i know how life has been strange and weird for you and honestly it has been the same for me as well 
+      , but i know you have been super strong abt it and moved forward. Soon your going to be in university which is crazy to think that little Arisha who
+      hated going to places and cried a lot now is going to start a new life soon inshallah. New city new house new friends new location and more, i know for you
+      it will be hard to leave khulna behind and come here leaving everyone and everything behind but i hope, me and yashna can make it upto to you!!!
+      Yashna loves you a lot and sees you as a older sister, and so does ayan and others. I like the time i spend with you and its amazing how close we really are
+      and i love our hangouts!!! look for me i will be honest with you soon your going to find your soulmate, marry him and have kids, well maybe u can even make a football team hahaha
+      and then your going to unlock your mother mode as well YIPPE lol. 
+      
+    </p>
+
+    <p>
+       I remember one day when you came to my house and we were like 14 or 15 and really got to know each other well and thats how we got super close!!
+      i loved it soo much and i cant wait for our next hangout inshallah. Well then i guess my letter to you or this small gift will make ur day and i hope 
+      your going to enjoy your new life when u star uni soon, well then take care and have a good day and year and month and day and i guess the rest fo your life good
+      Hahahahahahaha ❤️❤️❤️❤️
+    </p>
+
+    <p><strong>— From Your stupid and annoying bro 😎</strong></p>
+</div>
+
+<script>
+function checkPassword(){
+    const password = document.getElementById("password").value;
+
+    if(password === "1234"){
+        document.getElementById("passwordBox").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+    } else {
+        alert("Wrong password 💔");
+    }
+}
+
+/* hearts */
+for(let i=0; i<30; i++){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (4 + Math.random()*6) + "s";
+    heart.style.fontSize = (18 + Math.random()*25) + "px";
+    document.getElementById("hearts").appendChild(heart);
+}
+
+/* flowers */
+for(let i=0; i<25; i++){
+    let flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random()*100 + "vw";
+    flower.style.animationDuration = (5 + Math.random()*6) + "s";
+    flower.style.fontSize = (16 + Math.random()*22) + "px";
+    document.getElementById("flowers").appendChild(flower);
+}
+</script>
+
+</body>
+</html>
